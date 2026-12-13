@@ -25,3 +25,5 @@ h2{font:normal clamp(2rem,4.8vw,3.8rem)/1.04 var(--serif);letter-spacing:-.045em
 @media(max-width:650px){.tile-art{height:8rem}}@media(max-width:360px){.project-grid{grid-template-columns:1fr}}
 
 .community-art,.case-community figure{background:#e1ebe0}.case-community .label{color:#205742}.case-community figure img,.community-art img{box-shadow:none}.case-community figure img{width:min(100%,340px)}.tile-meta{font-size:.82rem;color:var(--muted);margin:0 .75rem .65rem}
+
+.apparel-art,.case-apparel figure{background:#e9e8e2}.case-apparel .label{color:var(--muted)}
