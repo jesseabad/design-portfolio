@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Look | Jesse Abad</title>
+<style>
+body{margin:0;background:#f6f2ec;color:#272421;font:14px Arial;display:grid;grid-template-rows:82px 1fr 76px;height:100dvh}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:0 4vw;gap:10px}
+strong{font:italic 36px Georgia}small{display:block;font:10px Arial;letter-spacing:2px}
+button,select{font:inherit;border:1px solid #bcb4aa;background:transparent;color:inherit;padding:11px 14px;border-radius:24px;cursor:pointer}
+button:disabled{opacity:.35}button:hover:enabled{background:#272421;color:white}
+main{display:grid;place-items:center;min-height:0;touch-action:pan-y pinch-zoom;perspective:1800px}
+#book{display:flex;position:relative;box-shadow:0 10px 24px #37251230}
+img{display:block;width:min(46vw,calc((100dvh - 165px)*.7));height:auto;aspect-ratio:7/10;user-select:none}
+#book:has(img+img):after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 46%,#0002 49.9%,#0003 50%,transparent 54%)}
+footer{justify-content:center}output{min-width:90px;text-align:center}
+@media(max-width:700px){img{width:min(93vw,calc((100dvh - 165px)*.7))}strong{font-size:27px}button,select{padding:11px;font-size:13px}}
+main{overflow:auto;grid-template-columns:minmax(0,1fr)}main.large{display:block;touch-action:auto}main.large #book{width:max-content;margin:auto}main.large img{width:min(900px,170vw)}@media(max-width:380px){header{padding:0 6px}header button{padding:9px}}
+</style>
+<header><div><small>OCTOBER 2014</small><strong>The Look</strong></div><button id="zoom">Zoom +</button><button onclick="parent.postMessage('close-reader','*')">Close ×</button><select hidden aria-label="Issue" id="issue"></select></header>
+<main><div id="book"></div></main>
+<footer><button id="prev">← Previous</button><output aria-live="polite"></output><button id="next">Next →</button></footer>
+<script>
+const books=getIssue()
+function getIssue(){
+ const params=new URLSearchParams(location.search)
+ const slug=params.get('issue')
+ const issues={"the-look":["October 2014",44],"the-look-sep-2015":["September 2015",40],"the-look-mar-2015":["March 2015",44],"the-look-may-2014":["May 2014",44],"the-look-sep-2013":["September 2013",44]}
+ const [date,count]=issues[slug]
+ document.querySelector('small').textContent=date.toUpperCase()
+ return {[date]:Array.from({length:count},(_,i)=>'pages/'+slug+'/'+(i+1)+'.jpg')}
+}
+const issue=document.querySelector('select'),book=document.querySelector('#book')
+const prev=document.querySelector('#prev'),next=document.querySelector('#next')
+const mobile=matchMedia('(max-width:700px)')
+for(const date of Object.keys(books)) issue.add(new Option(date,date))
+let page=0
+function show(target,direction=0){
+ const pages=books[issue.value]
+ page=Math.max(0,Math.min(target,pages.length-1))
+ if(!mobile.matches && page && page%2===0)page--
+ const count=mobile.matches||page===0?1:2
+ book.replaceChildren()
+ document.querySelector('main').scrollTo(0,0)
+ pages.slice(page,page+count).forEach((src,i)=>{
+  const img=new Image()
+  img.src=src
+  img.alt=issue.value+' — page '+(page+i+1)
+  img.draggable=false
+  book.append(img)
+ })
+ const end=page+book.children.length
+ document.querySelector('output').value=(end===page+1?end:(page+1)+'–'+end)+' / '+pages.length
+ prev.disabled=page===0
+ next.disabled=end===pages.length
+ if(direction&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const leaf=direction>0?book.firstChild:book.lastChild
+  leaf.style.transformOrigin=direction>0?'right':'left'
+  leaf.animate([{transform:'rotateY('+direction*87+'deg)',filter:'brightness(.68)'},{transform:'rotateY(0)',filter:'brightness(1)'}],{duration:400,easing:'ease-out'})
+ }
+}
+prev.onclick=()=>show(page-1,-1)
+next.onclick=()=>show(page+book.children.length,1)
+issue.onchange=()=>show(0)
+mobile.onchange=()=>show(page)
+document.onkeydown=e=>{
+ if(e.target===issue)return
+ if(e.key==='ArrowRight')next.click()
+ if(e.key==='ArrowLeft')prev.click()
+}
+const stage=document.querySelector('main')
+const zoom=document.querySelector('#zoom')
+zoom.onclick=()=>{
+ const large=stage.classList.toggle('large')
+ zoom.textContent=large?'Fit page':'Zoom +'
+ stage.scrollTo(0,0)
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('close-reader','*')})
+let start
+book.onpointerdown=e=>{if(stage.classList.contains("large"))return;start=e.clientX;book.setPointerCapture(e.pointerId)}
+book.onpointerup=e=>{
+ if(stage.classList.contains("large"))return
+ const delta=e.clientX-start
+ const forward=Math.abs(delta)>35?delta<0:e.clientX>innerWidth/2
+ if(forward||(prev.disabled&&Math.abs(delta)<=35))next.click()
+ else prev.click()
+}
+show(0)
+</script></html>

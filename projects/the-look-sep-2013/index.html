@@ -2,14 +2,26 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="The September 2013 issue of Mary Kay Philippines’ beauty catalog, with editorial features, product layouts, and makeup or skincare guidance.">
-<title>The Look · September 2013 | Jesse Abad</title><link rel="stylesheet" href="../../assets/site.css"></head>
+<title>The Look · September 2013 | Jesse Abad</title><link rel="stylesheet" href="../../assets/site.css"><style>#read{font:600 16px var(--sans);padding:15px 24px;border:0;border-radius:40px;background:var(--rose);color:white;cursor:pointer;margin:12px 0}#read:hover{background:var(--ink)}dialog,iframe{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:none;overflow:hidden}body:has(dialog[open]){overflow:hidden}</style></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><a class="brand" href="../../">Jesse Abad</a><nav aria-label="Portfolio"><a href="../../#graphic-design">Graphic Design</a><a href="../../#e-learning">E-Learning</a><a href="../../#about">About</a></nav></div></header>
 <main class="wrap" id="main">
 <a class="case-breadcrumb" href="../../#graphic-design">← Back to Graphic Design</a>
 <section class="case-hero case-print" aria-labelledby="case-title"><div>
 <p class="label">Mary Kay Philippines · September 2013</p><h1 id="case-title">The Look · September 2013</h1>
-<p class="intro">The September 2013 issue of Mary Kay Philippines’ beauty catalog, with editorial features, product layouts, and makeup or skincare guidance.</p></div>
+<p class="intro">The September 2013 issue of Mary Kay Philippines’ beauty catalog, with editorial features, product layouts, and makeup or skincare guidance.</p><button id="read">View Full Magazine　↗</button></div>
 <figure><img src="../../assets/projects/the-look-sep-2013/cover.webp" width="574" height="820" alt="Cover of Mary Kay Philippines’ The Look, September 2013"><figcaption>Publication cover</figcaption></figure></section>
 <section class="gallery" aria-labelledby="gallery-title"><p class="label">Inside the issue</p><h2 id="gallery-title">Selected spreads</h2><figure><img loading="lazy" src="../../assets/projects/the-look-sep-2013/spread-1.webp" width="1350" height="965" alt="Anniversary opener. A portrait and metallic gold accents carry the anniversary theme inside the issue."><figcaption><strong>Anniversary opener.</strong> A portrait and metallic gold accents carry the anniversary theme inside the issue.</figcaption></figure><figure><img loading="lazy" src="../../assets/projects/the-look-sep-2013/spread-2.webp" width="1350" height="965" alt="Complexion guide. A full-page portrait sits across from an organized foundation and shade guide."><figcaption><strong>Complexion guide.</strong> A full-page portrait sits across from an organized foundation and shade guide.</figcaption></figure><p class="credit">Client: Mary Kay Philippines. Images shown are selected web previews.</p></section>
-</main><footer><div class="wrap">Jesse Abad <span aria-hidden="true">·</span> Graphic Design &amp; E-Learning</div></footer></body></html>
+</main><footer><div class="wrap">Jesse Abad <span aria-hidden="true">·</span> Graphic Design &amp; E-Learning</div></footer><dialog aria-label="The Look"><iframe title="Magazine reader"></iframe></dialog>
+<script>
+const dialog=document.querySelector('dialog')
+const frame=dialog.querySelector('iframe')
+window.addEventListener('message',event=>{
+ if(event.source===frame.contentWindow && event.data==='close-reader')dialog.close()
+})
+document.querySelector('#read').onclick=()=>{
+ dialog.showModal()
+ if(!frame.hasAttribute('src'))frame.src='../../assets/reader.html?issue=the-look-sep-2013'
+ frame.focus()
+}
+</script></body></html>
